@@ -22,22 +22,25 @@
 ## 🆕 What's New
 
 ### 🤖 Reinforcement Learning Support (New!)
+
 τ²-bench now supports RL training with a Gymnasium-compatible interface:
 
-- **🏋️ Train RL Agents**: Use the gym interface to train agents with popular RL frameworks. 
+- **🏋️ Train RL Agents**: Use the gym interface to train agents with popular RL frameworks.
 - **🎮 Play as Agent or User**: Interactive mode lets you control either the agent or the user in conversations
 - **📊 Train/Test Splits**: To help support experiments around training Agents and evaluating them, all domains include standardized task splits for proper train/test evaluation.
 
 > **⚠️ IMPORTANT FOR BACKWARD COMPATIBILITY**: If you are just evaluating an agent (not training), you **MUST** use the `base` task split to evaluate on the complete task set that matches the original τ²-bench structure. This ensures your results are comparable to previous evaluations and maintains consistency with the established benchmark. (If you don't specify a task split, it will default to `base`.)
+
 - **🔧 Gymnasium Compatible**: Standard gym interface works with existing RL tools and libraries
 
 [**→ See Gym Documentation**](src/tau2/gym/README.md) | [**→ Try CLI Play Mode**](#interactive-play-mode)
 
 ### 🏆 Live Leaderboard (v0.2.0)
-The τ²-bench leaderboard is now live at **[taubench.com](https://taubench.com)**! 
+
+The τ²-bench leaderboard is now live at **[taubench.com](https://taubench.com)**!
 
 - **📊 Interactive Rankings**: Compare model performance across all domains
-- **📱 Mobile-Friendly**: View results on any device  
+- **📱 Mobile-Friendly**: View results on any device
 - **🔍 Detailed Analysis**: Explore trajectories and conversation flows
 - **📥 Easy Submission**: Submit your results directly through the interface
 
@@ -50,12 +53,14 @@ $\tau^2$-bench implements a simulation framework for evaluating customer service
 **$\tau^2$-bench is the new iteration of the original $\tau$-bench**, featuring code fixes and an additional telecom domain.
 
 Each domain specifies:
+
 - a policy that the agent must follow
 - a set of tools that the agent can use
 - a set of tasks to evaluate the agent's performance
 - Optionally: A set of tools that the user simulator can use
 
 Domains are:
+
 - `mock`
 - `airline`
 - `retail`
@@ -66,6 +71,7 @@ All the information that an agent developer needs to build an agent for a domain
 ## Installation
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/sierra-research/tau2-bench
 cd tau2-bench
@@ -105,6 +111,7 @@ tau2 check-data
 This command will check if the data directory exists and print instructions if it is missing.
 
 To remove all the generated files and the virtual environment, run:
+
 ```bash
 make clean
 ```
@@ -119,10 +126,37 @@ To provide your API keys, copy `.env.example` as `.env` and edit it to include y
 
 ### Run agent evaluation
 
+### Usage with OpenRouter
+
+To use OpenRouter models, including free ones:
+
+1.  Set your OpenRouter API key:
+
+    ```bash
+    export OPENROUTER_API_KEY=your_key_here
+    ```
+
+    **Optional but Recommended:** Set your site URL and app name for OpenRouter rankings:
+
+    ```bash
+    export OR_SITE_URL="https://your-site-url.com" # e.g. https://github.com/sierra-research/tau2-bench
+    export OR_APP_NAME="Your App Name" # e.g. Tau2-Bench
+    ```
+
+2.  When running `tau2 play` or other commands, specify the OpenRouter model:
+
+    ```bash
+    tau2 run --agent-llm openrouter/google/gemini-2.0-flash-exp:free ...
+    ```
+
+    Or in interactive mode, type `free` when prompted for an LLM to use the default free model (`google/gemini-2.0-flash-exp:free`).
+
+### Run agent evaluation
+
 To run a test evaluation on only 5 tasks with 1 trial per task, run:
 
 ```bash
-tau2 run \ 
+tau2 run \
 --domain airline \
 --agent-llm gpt-4.1 \
 --user-llm gpt-4.1 \
@@ -138,7 +172,8 @@ Results will be saved in `data/tau2/simulations/`.
 
 The `tau2` command provides a unified interface for all functionality:
 
-### Running Benchmark 
+### Running Benchmark
+
 ```bash
 tau2 run \
   --domain <domain> \
@@ -151,10 +186,13 @@ tau2 run \
 ```
 
 ### Interactive Play Mode
+
 ```bash
 tau2 play
 ```
+
 Experience τ²-bench from either perspective! The play mode allows you to:
+
 - **Play as Agent**: Manually control the agent's responses and tool calls
 - **Play as User**: Control the user while an LLM agent handles requests (available in domains with user tools like telecom)
 - **Understand tasks** by walking through scenarios step-by-step
@@ -162,6 +200,7 @@ Experience τ²-bench from either perspective! The play mode allows you to:
 - **Choose task splits** to practice on training data or test on held-out tasks
 
 This is perfect for:
+
 - Getting familiar with domain policies and tools from both perspectives
 - Debugging task scenarios and conversation flows
 - Developing intuition for agent strategies
@@ -171,27 +210,34 @@ This is perfect for:
 See the [Gym Documentation](src/tau2/gym/README.md) for more details on using the gymnasium interface programmatically, including the `AgentGymEnv` (play as agent) and `UserGymEnv` (play as user).
 
 ### Viewing Results
+
 ```bash
 tau2 view
 ```
+
 This tool allows you to:
+
 - Browse simulation files (in `data/tau2/simulations/`)
 - View agent performance metrics
 - View a particular simulation
 - View task details
 
 ### View domain documentation
+
 ```bash
 tau2 domain <domain>
 ```
+
 Visit http://127.0.0.1:8004/redoc to see the domain policy and API documentation.
 
 ![domain_viewer1](figs/domain_viewer.png)
 
 ### Check data configuration
+
 ```bash
 tau2 check-data
 ```
+
 This command checks if your data directory is properly configured and all required files are present.
 
 ## Leaderboard Submission
@@ -203,11 +249,13 @@ To submit your agent results to the τ²-bench leaderboard, you need to prepare 
 Your trajectory runs must follow these constraints:
 
 1. **Complete domain coverage**: Include results for all three domains:
+
    - `retail`
-   - `airline` 
+   - `airline`
    - `telecom`
 
 2. **Consistent model configuration**: All trajectory files must use:
+
    - The same agent LLM with identical arguments across all domains
    - The same user simulator LLM with identical arguments across all domains
 
@@ -220,18 +268,20 @@ Your trajectory runs must follow these constraints:
 ### Preparing Your Submission
 
 #### Step 1: Run Evaluations
+
 First, run your agent evaluation on all domains with consistent settings:
 
 ```bash
 # Example: Run complete evaluation for all domains
 tau2 run --domain retail --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 4 --save-to my_model_retail
-tau2 run --domain airline --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 4 --save-to my_model_airline  
+tau2 run --domain airline --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 4 --save-to my_model_airline
 tau2 run --domain telecom --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 4 --save-to my_model_telecom
 ```
 
 **Important**: Use identical `--agent-llm`, `--user-llm`, and their arguments across all runs.
 
 #### Step 2: Prepare Submission Package
+
 Use the submission preparation tool to create your leaderboard submission:
 
 ```bash
@@ -239,6 +289,7 @@ tau2 submit prepare data/tau2/simulations/my_model_*.json --output ./my_submissi
 ```
 
 This command will:
+
 - Verify all trajectory files are valid
 - Check that submission requirements are met
 - Compute performance metrics (Pass^k rates)
@@ -248,6 +299,7 @@ This command will:
   - `trajectories/`: Your trajectory files
 
 #### Step 3: Validate Your Submission
+
 Before submitting, validate your submission package:
 
 ```bash
@@ -255,6 +307,7 @@ tau2 submit validate ./my_submission
 ```
 
 This will verify:
+
 - All required files are present
 - Trajectory files are valid
 - Domain coverage is complete
@@ -263,11 +316,13 @@ This will verify:
 ### Additional Options
 
 #### Skip Verification (if needed)
+
 ```bash
 tau2 submit prepare data/tau2/simulations/my_model_*.json --output ./my_submission --no-verify
 ```
 
 #### Verify Individual Trajectory Files
+
 ```bash
 tau2 submit verify-trajs data/tau2/simulations/my_model_*.json
 ```
@@ -296,10 +351,11 @@ The `@experiments/` directory contains experimental features and research code t
 For more details, see the [experiments README](src/experiments/README.md).
 
 ### Running Ablation Studies (No User, or Agent with Oracle Plan)
+
 `telecom` domain enables running ablation studies.
 
 1. Running an LLM in `no-user` mode. In this mode, the LLM is given all the tools and the information upfront.
-Just choose `llm_agent_solo` as the agent and `dummy_user` as the user.
+   Just choose `llm_agent_solo` as the agent and `dummy_user` as the user.
 
 ```bash
 tau2 run \
@@ -311,7 +367,7 @@ tau2 run \
 ```
 
 2. Running an LLM in `oracle-plan` mode. In this mode, the LLM is given an oracle plan ahead of time alleviating the need for action planning.
-Just choose `llm_agent_gt` as the agent.
+   Just choose `llm_agent_gt` as the agent.
 
 ```bash
 tau2 run \
@@ -323,6 +379,7 @@ tau2 run \
 ```
 
 ### Running Telecom Domain with Workflow Policy
+
 To test the impact of policy format, we provide an additional "workflow" policy for the telecom domain.
 To run using this policy, use the `telecom-workflow` domain.
 
@@ -345,7 +402,9 @@ For all the details see the domains [README](src/tau2/domains/README.md).
 - Each domain has its own configuration and task definitions
 
 #### View domain-specific policy and API docs:
+
 Run the following command to see the domain policy and API documentation.
+
 ```bash
 tau2 env <domain>
 ```
@@ -355,21 +414,25 @@ Then visit http://127.0.0.1:8004/redoc
 ### Environment CLI (beta)
 
 An interactive command-line interface for directly querying and testing domain environments. Features:
+
 - Interactive query interface with domain-specific tools
 - Support for multiple domains (airline, mock, etc.)
 - Session management with history
 
 To use:
+
 ```bash
 make env-cli
 ```
 
 Available commands:
+
 - `:q` - quit the program
 - `:d` - change domain
 - `:n` - start new session (clears history)
 
 Example usage:
+
 ```bash
 $ make env-cli
 
@@ -382,13 +445,14 @@ Assistant: Let me check the flight availability for you...
 ```
 
 The Environment CLI is useful for:
+
 - Testing domain tools and queries
 - Debugging environment responses
 - Exploring available domain functionality
 - Quick domain interaction without starting the full server stack
 
-
 ## Run tests
+
 To run the test suite use the command
 
 ```sh
@@ -400,15 +464,13 @@ make test
 To configure the framework, see the [config](src/tau2/config.py) file.
 
 ### LLM Calls caching
+
 LLM call caching is disabled by default.
 
-To enable LLM calls caching:
-    - Make sure `redis` is running.
-    - Update the redis config in `config.py` if necessary.
-    - Set `LLM_CACHE_ENABLED` to `True` in `config.py`
-
+To enable LLM calls caching: - Make sure `redis` is running. - Update the redis config in `config.py` if necessary. - Set `LLM_CACHE_ENABLED` to `True` in `config.py`
 
 ## Evaluate Your Own Agent
+
 For local or remote agent evaluation, see our [agent developer guide](src/tau2/agent/README.md).
 
 ## Contributing
@@ -416,7 +478,7 @@ For local or remote agent evaluation, see our [agent developer guide](src/tau2/a
 We welcome contributions to τ²-bench! Whether you're fixing bugs, adding new features, creating new domains, or contributing experimental research code, please see our [Contributing Guide](CONTRIBUTING.md) for detailed guidelines on:
 
 - **Opening issues** before starting work
-- **Branch naming conventions** and development workflow  
+- **Branch naming conventions** and development workflow
 - **Code quality standards** and testing requirements
 - **Pull request guidelines** for clean, reviewable contributions
 - **Domain and experimental contributions** specific guidelines
@@ -470,12 +532,12 @@ sequenceDiagram
 
 ```bibtex
 @misc{barres2025tau2,
-      title={$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment}, 
+      title={$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment},
       author={Victor Barres and Honghua Dong and Soham Ray and Xujie Si and Karthik Narasimhan},
       year={2025},
       eprint={2506.07982},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2506.07982}, 
+      url={https://arxiv.org/abs/2506.07982},
 }
 ```

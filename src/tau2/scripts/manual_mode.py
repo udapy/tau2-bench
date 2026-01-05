@@ -10,6 +10,7 @@ from rich.prompt import Confirm, Prompt
 from rich.table import Table
 from rich.text import Text
 
+from tau2.config import DEFAULT_OPENROUTER_MODEL
 from tau2.gym.gym_agent import AgentGymEnv, UserGymEnv
 from tau2.run import get_options, load_task_splits, load_tasks
 from tau2.utils.tools import is_functional_tool_call, parse_functional_tool_call
@@ -423,12 +424,13 @@ def display_mode_selection():
 def get_user_llm_config():
     """Get user LLM configuration (when playing as agent)."""
     llm_panel = Panel(
-        """[bold]🤖 User Simulator LLM Configuration:[/bold]
+        f"""[bold]🤖 User Simulator LLM Configuration:[/bold]
 
 Configure which LLM to use for the user simulator.
 Leave empty to use the default LLM.
+Type 'free' to use the default free OpenRouter model.
 
-[dim]Examples: gpt-4, claude-3-sonnet, etc.[/dim]""",
+[dim]Examples: gpt-4, claude-3-sonnet, free, etc.[/dim]""",
         title="⚙️ LLM Configuration",
         border_style="yellow",
         box=box.ROUNDED,
@@ -440,18 +442,22 @@ Leave empty to use the default LLM.
         default="",
     )
 
+    if user_llm.lower() == "free":
+        return DEFAULT_OPENROUTER_MODEL
+
     return user_llm if user_llm.strip() else None
 
 
 def get_agent_llm_config():
     """Get agent LLM configuration (when playing as user)."""
     llm_panel = Panel(
-        """[bold]🤖 Agent LLM Configuration:[/bold]
+        f"""[bold]🤖 Agent LLM Configuration:[/bold]
 
 Configure which LLM to use for the automated agent.
 Leave empty to use the default LLM.
+Type 'free' to use the default free OpenRouter model.
 
-[dim]Examples: gpt-4o, claude-3-sonnet, gpt-4, etc.[/dim]""",
+[dim]Examples: gpt-4o, claude-3-sonnet, gpt-4, free, etc.[/dim]""",
         title="⚙️ LLM Configuration",
         border_style="yellow",
         box=box.ROUNDED,
@@ -462,6 +468,9 @@ Leave empty to use the default LLM.
         "\n[bold blue]Enter Agent LLM name[/bold blue] (or press Enter for default)",
         default="",
     )
+
+    if agent_llm.lower() == "free":
+        return DEFAULT_OPENROUTER_MODEL
 
     return agent_llm if agent_llm.strip() else None
 
